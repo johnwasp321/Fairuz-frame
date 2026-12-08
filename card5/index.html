@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fairuz NFC Vinyl Player</title>
+  <link rel="stylesheet" href="../assets/player.css">
+</head>
+<body>
+  <div class="bg-blur" id="bgBlur"></div>
+  <main class="card">
+    <div class="track-badge" id="trackBadge"></div>
+    <div class="turntable"><svg class="progress-ring" width="244" height="244" aria-hidden="true"><circle class="ring-bg" cx="122" cy="122" r="115"></circle><circle class="ring-fill" id="ringFill" cx="122" cy="122" r="115"></circle></svg><button class="vinyl-btn" id="vinylBtn" aria-label="Play or pause"><div class="vinyl" id="vinyl"><div class="vinyl-art" id="vinylArt"></div></div></button></div>
+    <h1 id="title"></h1><p class="subtitle" id="subtitle"></p><div class="status-pill" id="statusText" role="button" tabindex="0">▶ Tap Vinyl to Play</div>
+  </main>
+  <div class="hidden-audio"><div id="ytplayer"></div></div>
+  <script src="../assets/player.js"></script>
+  <script>window.startFairuzCard("card5", "../");</script>
+</body>
+</html>
