@@ -16,7 +16,7 @@
       color: #f4f7f5;
       padding: 20px;
       text-align: center;
-      overflow: hidden;
+      overflow-x: hidden;
       position: relative;
     }
     .bg-blur {
@@ -27,6 +27,86 @@
       filter: blur(28px) brightness(0.45);
       z-index: 0;
       transition: background-image 0.5s ease;
+      pointer-events: none;
+    }
+    .record-menu {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 5;
+      text-align: left;
+    }
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      text-shadow: 0 2px 8px #000;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu-toggle:hover, .menu-toggle:focus-visible { color: #d7c89a; outline: none; }
+    .record-dropdown {
+      display: none;
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: min(330px, calc(100vw - 32px));
+      max-height: min(70vh, 480px);
+      overflow-y: auto;
+      padding: 8px 4px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+    .record-menu.open .record-dropdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 10px; }
+    .record-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      padding: 0;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.68rem;
+      text-shadow: 0 1px 5px #000;
+    }
+    .mini-vinyl {
+      width: 82px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 0 23%, rgba(255,255,255,.11) 23.5% 24%, transparent 24.5% 33%, rgba(255,255,255,.09) 33.5% 34%, transparent 34.5% 44%, rgba(255,255,255,.08) 44.5% 45%, transparent 45.5% 57%, rgba(255,255,255,.08) 57.5% 58%, transparent 58.5% 68%, rgba(255,255,255,.07) 68.5% 69%, transparent 69.5%),
+        radial-gradient(circle at 30% 25%, #454545, #111 47%, #050505 75%);
+      box-shadow: 0 7px 16px rgba(0,0,0,.65), inset 0 1px 2px rgba(255,255,255,.16);
+      transition: transform .18s ease;
+    }
+    .record-choice:hover .mini-vinyl, .record-choice:focus-visible .mini-vinyl { transform: scale(1.07); }
+    .mini-art {
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 1px 5px #000;
+    }
+    .mini-hole {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      background: #080808;
     }
     .card {
       position: relative;
@@ -36,7 +116,7 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 28px;
-      padding: 36px 24px;
+      padding: 36px 24px 28px;
       max-width: 360px;
       width: 100%;
       box-shadow: 0 24px 48px rgba(0,0,0,0.55);
@@ -52,53 +132,71 @@
       margin: 0 auto 24px;
     }
     .vinyl {
-      width: 220px;
-      height: 220px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
       background:
-        repeating-radial-gradient(circle, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 2px, transparent 5px),
-        radial-gradient(circle, #111 42%, #1e1e1e 44%, #111 46%, #191919 65%, #0d0d0d 100%);
-      border: 5px solid rgba(255,255,255,0.14);
+        radial-gradient(circle at 27% 20%, rgba(255,255,255,.21), transparent 18%),
+        repeating-radial-gradient(circle, transparent 0 2px, rgba(255,255,255,.12) 2.5px 3px, transparent 3.5px 5px),
+        radial-gradient(circle, #080808 0 24%, #242424 24.5% 25%, #090909 25.5% 37%, #202020 37.5% 38%, #090909 38.5% 53%, #1b1b1b 53.5% 54%, #080808 54.5% 69%, #171717 69.5% 70%, #050505 71% 100%);
+      border: 1px solid rgba(255,255,255,.16);
       display: flex;
       align-items: center;
       justify-content: center;
       animation: spin 7s linear infinite;
       animation-play-state: paused;
-      box-shadow: 0 16px 34px rgba(0,0,0,0.65);
+      box-shadow: 0 20px 38px rgba(0,0,0,.72), inset 0 2px 5px rgba(255,255,255,.18), inset 0 -7px 14px rgba(0,0,0,.85);
       transition: transform 0.2s ease;
       position: relative;
+      overflow: hidden;
     }
-    .vinyl-btn:active .vinyl { transform: scale(0.96); }
+    .vinyl::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: linear-gradient(125deg, rgba(255,255,255,.24), transparent 20% 58%, rgba(255,255,255,.07) 67%, transparent 75%);
+      pointer-events: none;
+    }
+    .vinyl-btn:active .vinyl { transform: scale(0.97); }
     .vinyl.playing { animation-play-state: running; }
     .vinyl-art {
-      width: 108px;
-      height: 108px;
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
       background-size: cover;
       background-position: center;
-      border: 3px solid #111;
-      box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+      border: 4px solid #141414;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.16), inset 0 0 10px rgba(0,0,0,.55), 0 3px 12px rgba(0,0,0,.8);
+      position: relative;
+      z-index: 1;
     }
     .vinyl-hole {
-      width: 16px;
-      height: 16px;
-      background: #111;
-      border: 2px solid rgba(255,255,255,0.2);
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle at 35% 30%, #333, #030303 70%);
+      border: 1px solid rgba(255,255,255,.38);
       border-radius: 50%;
       position: absolute;
+      z-index: 2;
+      box-shadow: 0 1px 3px #000;
     }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
     h1 { font-size: 1.45rem; margin-bottom: 6px; letter-spacing: 0.3px; }
-    p.subtitle { font-size: 0.92rem; opacity: 0.78; margin-bottom: 22px; }
-    .status-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 18px;
+    p.subtitle { font-size: 0.92rem; opacity: 0.78; margin-bottom: 16px; }
+    .status-text { font-size: 0.85rem; letter-spacing: 0.2px; opacity: .9; min-height: 1.3em; }
+    .playback-controls { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+    .playback-controls button {
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.24);
       border-radius: 999px;
-      font-size: 0.85rem;
-      letter-spacing: 0.2px;
+      color: #fff;
+      background: rgba(0,0,0,.22);
+      font-size: .78rem;
+      cursor: pointer;
     }
+    .playback-controls button[aria-pressed="true"] { background: rgba(215,200,154,.25); border-color: rgba(215,200,154,.65); }
+    .playback-controls button:focus-visible { outline: 2px solid #d7c89a; outline-offset: 3px; }
     .hidden-audio {
       position: fixed;
       bottom: 0;
@@ -109,12 +207,22 @@
       pointer-events: none;
       overflow: hidden;
     }
+    @media (max-width: 420px) {
+      .card { padding: 30px 18px 24px; }
+      .vinyl { width: min(220px, 66vw); height: min(220px, 66vw); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <div class="bg-blur" id="bgBlur"></div>
 
-  <div class="card">
+  <nav class="record-menu" id="recordMenu" aria-label="Choose a song">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open song menu" aria-expanded="false" aria-controls="recordDropdown">▾</button>
+    <div class="record-dropdown" id="recordDropdown"></div>
+  </nav>
+
+  <main class="card">
     <button class="vinyl-btn" id="vinylBtn" aria-label="Play or Pause">
       <div class="vinyl" id="vinyl">
         <div class="vinyl-art" id="vinylArt"></div>
@@ -123,8 +231,12 @@
     </button>
     <h1 id="title">Song Title</h1>
     <p class="subtitle" id="subtitle">Fairuz</p>
-    <div class="status-pill" id="statusText">▶ Tap Vinyl to Play</div>
-  </div>
+    <div class="status-text" id="statusText" aria-live="polite">▶ Tap Vinyl to Play</div>
+    <div class="playback-controls" aria-label="Playback controls">
+      <button id="restartBtn" type="button" aria-label="Restart song">↺ Restart</button>
+      <button id="loopBtn" type="button" aria-label="Toggle loop" aria-pressed="false">↻ Loop: Off</button>
+    </div>
+  </main>
 
   <div class="hidden-audio"><div id="ytplayer"></div></div>
 
@@ -141,6 +253,31 @@
     const params = new URLSearchParams(window.location.search);
     const key = cards[params.get("card")] ? params.get("card") : "card1";
     const data = cards[key];
+    const menu = document.getElementById("recordMenu");
+    const menuToggle = document.getElementById("menuToggle");
+    const dropdown = document.getElementById("recordDropdown");
+
+    Object.entries(cards).forEach(([cardKey, card]) => {
+      const choice = document.createElement("button");
+      choice.type = "button";
+      choice.className = "record-choice";
+      choice.setAttribute("aria-label", `Play ${card.title}`);
+      choice.title = card.title;
+      choice.innerHTML = '<span class="mini-vinyl"><span class="mini-art"></span><span class="mini-hole"></span></span><span></span>';
+      choice.querySelector(".mini-art").style.backgroundImage = `url('${card.image}')`;
+      choice.querySelector("span:last-child").textContent = card.title;
+      choice.addEventListener("click", () => {
+        window.location.href = `?card=${encodeURIComponent(cardKey)}`;
+      });
+      dropdown.appendChild(choice);
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("open");
+      menuToggle.textContent = isOpen ? "▴" : "▾";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close song menu" : "Open song menu");
+    });
 
     document.getElementById("title").textContent = data.title;
     document.getElementById("subtitle").textContent = data.subtitle;
@@ -162,25 +299,36 @@
 
     let player;
     let isPlaying = false;
+    let loopEnabled = false;
     const vinyl = document.getElementById("vinyl");
     const statusText = document.getElementById("statusText");
+    const loopBtn = document.getElementById("loopBtn");
 
     window.onYouTubeIframeAPIReady = function () {
       player = new YT.Player("ytplayer", {
         height: "10",
         width: "10",
         videoId: data.videoId,
-        playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: data.videoId },
+        playerVars: { playsinline: 1, rel: 0, loop: 0 },
         events: {
           onStateChange: function (event) {
             if (event.data === YT.PlayerState.PLAYING) {
               isPlaying = true;
               vinyl.classList.add("playing");
               statusText.textContent = "⏸ Playing • Tap Vinyl to Pause";
-            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            } else if (event.data === YT.PlayerState.PAUSED) {
               isPlaying = false;
               vinyl.classList.remove("playing");
               statusText.textContent = "▶ Tap Vinyl to Play";
+            } else if (event.data === YT.PlayerState.ENDED) {
+              if (loopEnabled) {
+                player.seekTo(0, true);
+                player.playVideo();
+              } else {
+                isPlaying = false;
+                vinyl.classList.remove("playing");
+                statusText.textContent = "▶ Tap Vinyl to Play";
+              }
             } else if (event.data === YT.PlayerState.BUFFERING) {
               statusText.textContent = "⏳ Loading...";
             }
@@ -194,6 +342,18 @@
       if (navigator.vibrate) navigator.vibrate(15);
       if (isPlaying) player.pauseVideo();
       else player.playVideo();
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", function () {
+      if (!player || typeof player.seekTo !== "function") return;
+      player.seekTo(0, true);
+      player.playVideo();
+    });
+
+    loopBtn.addEventListener("click", function () {
+      loopEnabled = !loopEnabled;
+      loopBtn.setAttribute("aria-pressed", String(loopEnabled));
+      loopBtn.textContent = loopEnabled ? "↻ Loop: On" : "↻ Loop: Off";
     });
   </script>
 </body>
