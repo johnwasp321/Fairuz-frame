@@ -11,18 +11,19 @@
     .bg-blur { position: fixed; inset: -24px; z-index: 0; background-size: cover; background-position: center; filter: blur(34px) brightness(.42) saturate(.72); transform: scale(1.05); pointer-events: none; transition: background-image .5s ease; }
     .bg-shade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(110deg, rgba(10,18,16,.68), rgba(7,11,10,.48)); }
     .record-menu { position: fixed; inset: 0 auto 0 0; width: min(320px, 42vw); z-index: 5; text-align: left; pointer-events: none; }
-    .menu-toggle { position: absolute; top: 12px; left: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent; }
+    .menu-toggle { position: absolute; top: 12px; left: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 0; background: transparent; color: #fff; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent; }
     .menu-toggle::before { content: ""; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid currentColor; transform: rotate(180deg); transition: transform .2s ease; }
     .menu-toggle[aria-expanded="false"]::before { transform: none; }
     .menu-toggle:focus-visible, .record-choice:focus-visible, .vinyl-btn:focus-visible, .transport-btn:focus-visible, .progress-slider:focus-visible { outline: 2px solid #e8d9ad; outline-offset: 3px; }
     .record-dropdown { position: absolute; top: 54px; left: 16px; width: min(282px, calc(100vw - 32px)); max-height: calc(100vh - 70px); overflow-y: auto; padding: 0 0 8px; background: transparent; border: 0; box-shadow: none; pointer-events: auto; display: flex; flex-direction: column; gap: 4px; }
     .record-menu:not(.open) .record-dropdown { display: none; }
-    .record-choice { width: 100%; min-height: 66px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; border: 0; border-radius: 11px; padding: 5px 12px; color: #fff; background: transparent; cursor: pointer; text-align: left; font-size: .86rem; line-height: 1.25; text-shadow: 0 1px 5px rgba(0,0,0,.7); transition: background .16s ease; }
+    .record-choice { width: 100%; min-height: 76px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; border: 0; border-radius: 11px; padding: 6px 12px; color: #fff; background: transparent; cursor: pointer; text-align: left; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: .86rem; font-weight: 400; line-height: 1.25; text-shadow: 0 1px 5px rgba(0,0,0,.7); transition: background .16s ease; }
     .record-choice:hover, .record-choice[aria-current="true"] { background: rgba(5,12,10,.72); }
-    .mini-vinyl { width: 58px; height: 58px; display: grid; place-items: center; position: relative; flex: 0 0 58px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 2px, rgba(255,255,255,.13) 2.5px 3px, transparent 3.5px 5px), radial-gradient(circle at 30% 25%, #454545, #111 48%, #050505 76%); box-shadow: 0 5px 12px rgba(0,0,0,.65), inset 0 1px 2px rgba(255,255,255,.14); transition: transform .18s ease; }
+    .mini-vinyl { width: 66px; height: 66px; display: grid; place-items: center; position: relative; flex: 0 0 66px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 2px, rgba(255,255,255,.13) 2.5px 3px, transparent 3.5px 5px), radial-gradient(circle at 30% 25%, #454545, #111 48%, #050505 76%); box-shadow: 0 5px 12px rgba(0,0,0,.65), inset 0 1px 2px rgba(255,255,255,.14); transition: transform .18s ease; }
     .record-choice:hover .mini-vinyl, .record-choice:focus-visible .mini-vinyl { transform: scale(1.06); }
-    .mini-art { width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 1px 5px #000; }
+    .mini-art { width: 34px; height: 34px; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 1px 5px #000; }
     .mini-hole { position: absolute; width: 5px; height: 5px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: #080808; }
+    .mini-title { display: block; flex: 1; min-width: 0; font: inherit; text-align: left; overflow-wrap: anywhere; }
     .card { position: relative; z-index: 1; background: rgba(18,24,22,.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.17); border-radius: 28px; padding: 28px 24px 26px; width: min(360px, calc(100vw - 32px)); box-shadow: 0 24px 48px rgba(0,0,0,.48); }
     .vinyl-btn { background: none; border: none; padding: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; display: block; margin: 0 auto 20px; border-radius: 50%; }
     .vinyl { width: 214px; height: 214px; max-width: 62vw; max-height: 62vw; border-radius: 50%; background: radial-gradient(circle at 27% 20%, rgba(255,255,255,.2), transparent 18%), repeating-radial-gradient(circle, transparent 0 2px, rgba(255,255,255,.13) 2.5px 3px, transparent 3.5px 5px), radial-gradient(circle, #080808 0 24%, #242424 24.5% 25%, #090909 25.5% 37%, #202020 37.5% 38%, #090909 38.5% 53%, #1b1b1b 53.5% 54%, #080808 54.5% 69%, #171717 69.5% 70%, #050505 71% 100%); border: 1px solid rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; animation: spin 7s linear infinite; animation-play-state: paused; box-shadow: 0 18px 34px rgba(0,0,0,.72), inset 0 2px 5px rgba(255,255,255,.16), inset 0 -7px 14px rgba(0,0,0,.85); position: relative; overflow: hidden; }
@@ -48,7 +49,7 @@
     .progress-slider::-webkit-slider-thumb { width: 10px; height: 10px; margin-top: -4px; appearance: none; -webkit-appearance: none; border: 1px solid #f4f7f5; border-radius: 50%; background: #bcae83; box-shadow: 0 1px 5px rgba(0,0,0,.5); }
     .progress-slider::-moz-range-thumb { width: 10px; height: 10px; border: 1px solid #f4f7f5; border-radius: 50%; background: #bcae83; box-shadow: 0 1px 5px rgba(0,0,0,.5); }
     .hidden-audio { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    @media (max-width: 600px) { body { padding: 16px; } .record-menu { width: 100%; } .record-dropdown { left: 12px; top: 52px; width: min(270px, calc(100vw - 24px)); max-height: 42vh; } .card { padding: 24px 18px 22px; } .vinyl { width: min(200px, 58vw); height: min(200px, 58vw); } .vinyl-art { width: 88px; height: 88px; flex-basis: 88px; } .record-choice { min-height: 58px; } .mini-vinyl { width: 50px; height: 50px; flex-basis: 50px; } .mini-art { width: 27px; height: 27px; } }
+    @media (max-width: 600px) { body { padding: 16px; } .record-menu { width: 100%; } .record-dropdown { left: 12px; top: 52px; width: min(270px, calc(100vw - 24px)); max-height: 42vh; } .card { padding: 24px 18px 22px; } .vinyl { width: min(200px, 58vw); height: min(200px, 58vw); } .vinyl-art { width: 88px; height: 88px; flex-basis: 88px; } .record-choice { min-height: 68px; } .mini-vinyl { width: 60px; height: 60px; flex-basis: 60px; } .mini-art { width: 31px; height: 31px; } }
     @media (max-height: 620px) and (min-width: 601px) { .card { padding-top: 18px; padding-bottom: 18px; } .vinyl { width: 180px; height: 180px; } .vinyl-art { width: 82px; height: 82px; flex-basis: 82px; } .vinyl-btn { margin-bottom: 12px; } p.subtitle { margin-bottom: 10px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } .vinyl { animation-duration: .01ms; } }
   </style>
@@ -79,83 +80,45 @@
       card5: { title: "Ya Ana Ya Ana", subtitle: "Fairuz • يا أنا يا أنا", image: "5.jpg", videoId: "BTICpPmf1yA" },
       card6: { title: "Al Bint Al Shalabiya", subtitle: "Fairuz • البنت الشلبية", image: "6.jpg", videoId: "7f-SmC7V6jQ" }
     };
-    const params = new URLSearchParams(location.search);
-    const requestedKey = params.get("card");
-    const key = cards[requestedKey] ? requestedKey : "card1";
-    const data = cards[key];
-    const menu = document.getElementById("recordMenu");
-    const menuToggle = document.getElementById("menuToggle");
-    const dropdown = document.getElementById("recordDropdown");
+    const params = new URLSearchParams(location.search), requestedKey = params.get("card"), key = cards[requestedKey] ? requestedKey : "card1", data = cards[key];
+    const menu = document.getElementById("recordMenu"), menuToggle = document.getElementById("menuToggle"), dropdown = document.getElementById("recordDropdown");
     Object.entries(cards).forEach(([cardKey, card]) => {
-      const choice = document.createElement("button");
-      choice.type = "button"; choice.className = "record-choice";
-      choice.setAttribute("aria-label", `Select ${card.title}`);
-      choice.setAttribute("aria-current", String(cardKey === key));
-      choice.innerHTML = '<span class="mini-vinyl" aria-hidden="true"><span class="mini-art"></span><span class="mini-hole"></span></span><span></span>';
-      choice.querySelector(".mini-art").style.backgroundImage = `url('${card.image}')`;
-      choice.querySelector("span:last-child").textContent = card.title;
-      choice.addEventListener("click", () => { if (cardKey !== key) location.href = `?card=${encodeURIComponent(cardKey)}`; });
-      dropdown.appendChild(choice);
+      const choice = document.createElement("button"); choice.type = "button"; choice.className = "record-choice";
+      choice.setAttribute("aria-label", `Select ${card.title}`); choice.setAttribute("aria-current", String(cardKey === key));
+      choice.innerHTML = '<span class="mini-vinyl" aria-hidden="true"><span class="mini-art"></span><span class="mini-hole"></span></span><span class="mini-title"></span>';
+      choice.querySelector(".mini-art").style.backgroundImage = `url('${card.image}')`; choice.querySelector(".mini-title").textContent = card.title;
+      choice.addEventListener("click", () => { if (cardKey !== key) location.href = `?card=${encodeURIComponent(cardKey)}`; }); dropdown.appendChild(choice);
     });
-    menuToggle.addEventListener("click", () => {
-      const open = menu.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "Close song menu" : "Open song menu");
-    });
-    document.addEventListener("click", event => {
-      if (!menu.contains(event.target) && menu.classList.contains("open")) {
-        menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu");
-      }
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && menu.classList.contains("open")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); menuToggle.focus(); }
-    });
-
-    document.getElementById("title").textContent = data.title;
-    document.getElementById("subtitle").textContent = data.subtitle;
-    document.getElementById("vinylArt").style.backgroundImage = `url('${data.image}')`;
-    document.getElementById("bgBlur").style.backgroundImage = `url('${data.image}')`;
+    menuToggle.addEventListener("click", () => { const open = menu.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", String(open)); menuToggle.setAttribute("aria-label", open ? "Close song menu" : "Open song menu"); });
+    document.addEventListener("click", event => { if (!menu.contains(event.target) && menu.classList.contains("open")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); } });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && menu.classList.contains("open")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); menuToggle.focus(); } });
+    document.getElementById("title").textContent = data.title; document.getElementById("subtitle").textContent = data.subtitle;
+    document.getElementById("vinylArt").style.backgroundImage = `url('${data.image}')`; document.getElementById("bgBlur").style.backgroundImage = `url('${data.image}')`;
     if ("mediaSession" in navigator && "MediaMetadata" in window) navigator.mediaSession.metadata = new MediaMetadata({ title: data.title, artist: "Fairuz", album: "NFC Vinyl Collection", artwork: [{ src: data.image, sizes: "512x512", type: "image/jpeg" }] });
-
     let player, isPlaying = false, loopEnabled = false, isSeeking = false, duration = 0;
-    const vinyl = document.getElementById("vinyl"), vinylBtn = document.getElementById("vinylBtn"), statusText = document.getElementById("statusText");
-    const loopBtn = document.getElementById("loopBtn"), progressSlider = document.getElementById("progressSlider");
-    const elapsedTime = document.getElementById("elapsedTime"), remainingTime = document.getElementById("remainingTime");
+    const vinyl = document.getElementById("vinyl"), vinylBtn = document.getElementById("vinylBtn"), statusText = document.getElementById("statusText"), loopBtn = document.getElementById("loopBtn"), progressSlider = document.getElementById("progressSlider"), elapsedTime = document.getElementById("elapsedTime"), remainingTime = document.getElementById("remainingTime");
     function formatTime(seconds) { if (!Number.isFinite(seconds) || seconds < 0) seconds = 0; const whole = Math.floor(seconds); return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`; }
     function updateProgress() {
-      if (!player || typeof player.getCurrentTime !== "function") return;
-      duration = player.getDuration() || duration;
+      if (!player || typeof player.getCurrentTime !== "function") return; duration = player.getDuration() || duration;
       const current = player.getCurrentTime() || 0, remaining = Math.max(0, duration - current);
-      if (!isSeeking && duration > 0) {
-        progressSlider.max = String(Math.floor(duration));
-        progressSlider.value = String(Math.min(Math.floor(current), Math.floor(duration)));
-        progressSlider.style.setProperty("--progress", `${current / duration * 100}%`);
-      }
-      elapsedTime.textContent = formatTime(current); remainingTime.textContent = `-${formatTime(remaining)}`;
-      progressSlider.setAttribute("aria-valuetext", `${formatTime(current)} elapsed, ${formatTime(remaining)} remaining`);
+      if (!isSeeking && duration > 0) { progressSlider.max = String(Math.floor(duration)); progressSlider.value = String(Math.min(Math.floor(current), Math.floor(duration))); progressSlider.style.setProperty("--progress", `${current / duration * 100}%`); }
+      elapsedTime.textContent = formatTime(current); remainingTime.textContent = `-${formatTime(remaining)}`; progressSlider.setAttribute("aria-valuetext", `${formatTime(current)} elapsed, ${formatTime(remaining)} remaining`);
     }
-    progressSlider.addEventListener("input", () => {
-      isSeeking = true; const target = Number(progressSlider.value), remaining = Math.max(0, duration - target);
-      progressSlider.style.setProperty("--progress", `${duration > 0 ? target / duration * 100 : 0}%`);
-      elapsedTime.textContent = formatTime(target); remainingTime.textContent = `-${formatTime(remaining)}`;
-      progressSlider.setAttribute("aria-valuetext", `${formatTime(target)} elapsed, ${formatTime(remaining)} remaining`);
-    });
+    progressSlider.addEventListener("input", () => { isSeeking = true; const target = Number(progressSlider.value), remaining = Math.max(0, duration - target); progressSlider.style.setProperty("--progress", `${duration > 0 ? target / duration * 100 : 0}%`); elapsedTime.textContent = formatTime(target); remainingTime.textContent = `-${formatTime(remaining)}`; progressSlider.setAttribute("aria-valuetext", `${formatTime(target)} elapsed, ${formatTime(remaining)} remaining`); });
     progressSlider.addEventListener("change", () => { if (player && typeof player.seekTo === "function" && duration > 0) player.seekTo(Number(progressSlider.value), true); isSeeking = false; updateProgress(); });
     document.getElementById("restartBtn").addEventListener("click", () => { if (!player || typeof player.seekTo !== "function") return; player.seekTo(0, true); player.playVideo(); updateProgress(); });
     loopBtn.addEventListener("click", () => { loopEnabled = !loopEnabled; loopBtn.setAttribute("aria-pressed", String(loopEnabled)); loopBtn.setAttribute("aria-label", loopEnabled ? "Turn looping off" : "Turn looping on"); loopBtn.title = `Loop is ${loopEnabled ? "on" : "off"}`; });
     window.setInterval(updateProgress, 500);
     const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
-    window.onYouTubeIframeAPIReady = function () {
-      player = new YT.Player("ytplayer", { height: "10", width: "10", videoId: data.videoId, playerVars: { playsinline: 1, rel: 0, loop: 0 }, events: {
-        onReady: () => { duration = player.getDuration() || 0; updateProgress(); },
-        onStateChange: event => {
-          if (event.data === YT.PlayerState.PLAYING) { isPlaying = true; duration = player.getDuration() || duration; vinyl.classList.add("playing"); vinylBtn.setAttribute("aria-pressed", "true"); vinylBtn.setAttribute("aria-label", "Pause song"); statusText.textContent = "Tap Vinyl to Pause"; }
-          else if (event.data === YT.PlayerState.PAUSED) { isPlaying = false; vinyl.classList.remove("playing"); vinylBtn.setAttribute("aria-pressed", "false"); vinylBtn.setAttribute("aria-label", "Play song"); statusText.textContent = "Tap Vinyl to Play"; }
-          else if (event.data === YT.PlayerState.ENDED) { if (loopEnabled) { player.seekTo(0, true); player.playVideo(); } else { isPlaying = false; vinyl.classList.remove("playing"); vinylBtn.setAttribute("aria-pressed", "false"); vinylBtn.setAttribute("aria-label", "Play song"); statusText.textContent = "Tap Vinyl to Play"; } }
-          else if (event.data === YT.PlayerState.BUFFERING) statusText.textContent = "Loading…";
-        }
-      }});
-    };
+    window.onYouTubeIframeAPIReady = function () { player = new YT.Player("ytplayer", { height: "10", width: "10", videoId: data.videoId, playerVars: { playsinline: 1, rel: 0, loop: 0 }, events: {
+      onReady: () => { duration = player.getDuration() || 0; updateProgress(); },
+      onStateChange: event => {
+        if (event.data === YT.PlayerState.PLAYING) { isPlaying = true; duration = player.getDuration() || duration; vinyl.classList.add("playing"); vinylBtn.setAttribute("aria-pressed", "true"); vinylBtn.setAttribute("aria-label", "Pause song"); statusText.textContent = "Tap Vinyl to Pause"; }
+        else if (event.data === YT.PlayerState.PAUSED) { isPlaying = false; vinyl.classList.remove("playing"); vinylBtn.setAttribute("aria-pressed", "false"); vinylBtn.setAttribute("aria-label", "Play song"); statusText.textContent = "Tap Vinyl to Play"; }
+        else if (event.data === YT.PlayerState.ENDED) { if (loopEnabled) { player.seekTo(0, true); player.playVideo(); } else { isPlaying = false; vinyl.classList.remove("playing"); vinylBtn.setAttribute("aria-pressed", "false"); vinylBtn.setAttribute("aria-label", "Play song"); statusText.textContent = "Tap Vinyl to Play"; } }
+        else if (event.data === YT.PlayerState.BUFFERING) statusText.textContent = "Loading…";
+      }
+    }}); };
     vinylBtn.addEventListener("click", () => { if (!player || typeof player.playVideo !== "function") return; if (navigator.vibrate) navigator.vibrate(15); if (isPlaying) player.pauseVideo(); else player.playVideo(); });
   </script>
 </body>
