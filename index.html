@@ -11,7 +11,7 @@
     .bg-blur { position: fixed; inset: -24px; z-index: 0; background-size: cover; background-position: center; filter: blur(34px) brightness(.42) saturate(.72); transform: scale(1.05); pointer-events: none; transition: background-image .5s ease; }
     .bg-shade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(110deg, rgba(10,18,16,.68), rgba(7,11,10,.48)); }
     .light-dots { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    .light-dot { position: absolute; left: var(--x); top: var(--y); width: var(--dot-size); height: var(--dot-size); border-radius: 50%; background: #fff8d8; opacity: 0; box-shadow: 0 0 5px 2px rgba(255,248,216,.55), 0 0 12px 5px rgba(255,248,216,.15); animation: drift-fade var(--duration) linear var(--delay) infinite; }
+    .light-dot { position: absolute; left: var(--x); top: var(--y); width: var(--dot-size); height: var(--dot-size); border-radius: 50%; background: #fffac7; opacity: 0; box-shadow: 0 0 7px 3px rgba(255,248,216,.82), 0 0 18px 8px rgba(255,248,216,.30), 0 0 32px 12px rgba(255,248,216,.12); animation: drift-fade var(--duration) linear var(--delay) infinite; }
     @keyframes drift-fade { 0% { opacity: 0; transform: translate3d(0,12px,0) scale(.5); } 16% { opacity: var(--peak-opacity); } 58% { opacity: var(--peak-opacity); } 100% { opacity: 0; transform: translate3d(var(--drift-x), -78px,0) scale(1); } }
     .record-menu { position: fixed; inset: 0 auto 0 0; width: min(320px, 42vw); z-index: 5; text-align: left; pointer-events: none; }
     .menu-toggle { position: absolute; top: 12px; left: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 0; background: transparent; color: #fff; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent; }
@@ -68,32 +68,15 @@
   <main class="card">
     <button class="vinyl-btn" id="vinylBtn" type="button" aria-label="Play song" aria-pressed="false"><span class="vinyl" id="vinyl" aria-hidden="true"><span class="vinyl-art" id="vinylArt"></span><span class="vinyl-hole"></span></span></button>
     <h1 id="title">Song Title</h1><p class="subtitle" id="subtitle">Fairuz</p>
-    <div class="playback-controls" role="group" aria-label="Playback controls">
-      <button class="transport-btn" id="restartBtn" type="button" aria-label="Restart song" title="Restart song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.3"/><path d="M4 4v6h6"/><path d="M12 7v5l3 2"/></svg></button>
-      <p class="status-text" id="statusText" aria-live="polite">Tap Vinyl to Play</p>
-      <button class="transport-btn" id="loopBtn" type="button" aria-label="Turn looping on" aria-pressed="false" title="Loop is off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3"/><path d="m18 5 3 3-3 3"/><path d="M20 16H6l3 3"/><path d="m6 19-3-3 3-3"/></svg></button>
-    </div>
+    <div class="playback-controls" role="group" aria-label="Playback controls"><button class="transport-btn" id="restartBtn" type="button" aria-label="Restart song" title="Restart song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.3"/><path d="M4 4v6h6"/><path d="M12 7v5l3 2"/></svg></button><p class="status-text" id="statusText" aria-live="polite">Tap Vinyl to Play</p><button class="transport-btn" id="loopBtn" type="button" aria-label="Turn looping on" aria-pressed="false" title="Loop is off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3"/><path d="m18 5 3 3-3 3"/><path d="M20 16H6l3 3"/><path d="m6 19-3-3 3-3"/></svg></button></div>
     <div class="progress-wrap" role="group" aria-label="Song progress"><div class="time-labels"><span id="elapsedTime">0:00</span><span id="remainingTime">-0:00</span></div><input class="progress-slider" id="progressSlider" type="range" min="0" max="100" value="0" step="1" aria-label="Song position" aria-valuetext="0:00 elapsed, 0:00 remaining" /></div>
   </main>
   <div class="hidden-audio" aria-hidden="true"><div id="ytplayer"></div></div>
   <script>
-    const cards = {
-      card1: { title: "Nassam Alayna El Hawa", subtitle: "Fairuz • نسم علينا الهوى", image: "1.jpg", videoId: "fUbnEfOd9L8" },
-      card2: { title: "Kifak Inta", subtitle: "Fairuz • كيفك إنت", image: "2.jpg", videoId: "i-AZ29pXd9Y" },
-      card3: { title: "Saalouny El Naas", subtitle: "Fairuz • سألوني الناس", image: "3.jpg", videoId: "11hywlTbOkw" },
-      card4: { title: "Konna Netlaka", subtitle: "Fairuz • كنا نتلاقى", image: "4.jpg", videoId: "gHYhVQhYEVI" },
-      card5: { title: "Ya Ana Ya Ana", subtitle: "Fairuz • يا أنا يا أنا", image: "5.jpg", videoId: "BTICpPmf1yA" },
-      card6: { title: "Al Bint Al Shalabiya", subtitle: "Fairuz • البنت الشلبية", image: "6.jpg", videoId: "7f-SmC7V6jQ" }
-    };
+    const cards = { card1: { title: "Nassam Alayna El Hawa", subtitle: "Fairuz • نسم علينا الهوى", image: "1.jpg", videoId: "fUbnEfOd9L8" }, card2: { title: "Kifak Inta", subtitle: "Fairuz • كيفك إنت", image: "2.jpg", videoId: "i-AZ29pXd9Y" }, card3: { title: "Saalouny El Naas", subtitle: "Fairuz • سألوني الناس", image: "3.jpg", videoId: "11hywlTbOkw" }, card4: { title: "Konna Netlaka", subtitle: "Fairuz • كنا نتلاقى", image: "4.jpg", videoId: "gHYhVQhYEVI" }, card5: { title: "Ya Ana Ya Ana", subtitle: "Fairuz • يا أنا يا أنا", image: "5.jpg", videoId: "BTICpPmf1yA" }, card6: { title: "Al Bint Al Shalabiya", subtitle: "Fairuz • البنت الشلبية", image: "6.jpg", videoId: "7f-SmC7V6jQ" } };
     const params = new URLSearchParams(location.search), requestedKey = params.get("card"), key = cards[requestedKey] ? requestedKey : "card1", data = cards[key];
     const menu = document.getElementById("recordMenu"), menuToggle = document.getElementById("menuToggle"), dropdown = document.getElementById("recordDropdown");
-    Object.entries(cards).forEach(([cardKey, card]) => {
-      const choice = document.createElement("button"); choice.type = "button"; choice.className = "record-choice";
-      choice.setAttribute("aria-label", `Select ${card.title}`); choice.setAttribute("aria-current", String(cardKey === key));
-      choice.innerHTML = '<span class="mini-vinyl" aria-hidden="true"><span class="mini-art"></span><span class="mini-hole"></span></span><span class="mini-title"></span>';
-      choice.querySelector(".mini-art").style.backgroundImage = `url('${card.image}')`; choice.querySelector(".mini-title").textContent = card.title;
-      choice.addEventListener("click", () => { if (cardKey !== key) location.href = `?card=${encodeURIComponent(cardKey)}`; }); dropdown.appendChild(choice);
-    });
+    Object.entries(cards).forEach(([cardKey, card]) => { const choice = document.createElement("button"); choice.type = "button"; choice.className = "record-choice"; choice.setAttribute("aria-label", `Select ${card.title}`); choice.setAttribute("aria-current", String(cardKey === key)); choice.innerHTML = '<span class="mini-vinyl" aria-hidden="true"><span class="mini-art"></span><span class="mini-hole"></span></span><span class="mini-title"></span>'; choice.querySelector(".mini-art").style.backgroundImage = `url('${card.image}')`; choice.querySelector(".mini-title").textContent = card.title; choice.addEventListener("click", () => { if (cardKey !== key) location.href = `?card=${encodeURIComponent(cardKey)}`; }); dropdown.appendChild(choice); });
     menuToggle.addEventListener("click", () => { const open = menu.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", String(open)); menuToggle.setAttribute("aria-label", open ? "Close song menu" : "Open song menu"); });
     document.addEventListener("click", event => { if (!menu.contains(event.target) && menu.classList.contains("open")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); } });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && menu.classList.contains("open")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); menuToggle.focus(); } });
@@ -102,7 +85,7 @@
     if ("mediaSession" in navigator && "MediaMetadata" in window) navigator.mediaSession.metadata = new MediaMetadata({ title: data.title, artist: "Fairuz", album: "NFC Vinyl Collection", artwork: [{ src: data.image, sizes: "512x512", type: "image/jpeg" }] });
 
     const lightDots = document.getElementById("lightDots"), reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function spawnLightDot() { if (reducedMotion.matches) return; const dot = document.createElement("span"); dot.className = "light-dot"; dot.style.setProperty("--x", `${3 + Math.random() * 94}%`); dot.style.setProperty("--y", `${18 + Math.random() * 78}%`); dot.style.setProperty("--dot-size", `${1.5 + Math.random() * 2.5}px`); dot.style.setProperty("--duration", `${7 + Math.random() * 8}s`); dot.style.setProperty("--delay", `${Math.random() * -12}s`); dot.style.setProperty("--peak-opacity", `${.35 + Math.random() * .55}`); dot.style.setProperty("--drift-x", `${-24 + Math.random() * 48}px`); lightDots.appendChild(dot); }
+    function spawnLightDot() { if (reducedMotion.matches) return; const dot = document.createElement("span"); dot.className = "light-dot"; dot.style.setProperty("--x", `${3 + Math.random() * 94}%`); dot.style.setProperty("--y", `${18 + Math.random() * 78}%`); dot.style.setProperty("--dot-size", `${2 + Math.random() * 3.5}px`); dot.style.setProperty("--duration", `${7 + Math.random() * 8}s`); dot.style.setProperty("--delay", `${Math.random() * -12}s`); dot.style.setProperty("--peak-opacity", `${.65 + Math.random() * .35}`); dot.style.setProperty("--drift-x", `${-24 + Math.random() * 48}px`); lightDots.appendChild(dot); }
     for (let i = 0; i < 10; i++) window.setTimeout(spawnLightDot, i * 320);
     reducedMotion.addEventListener?.("change", event => { if (!event.matches) spawnLightDot(); else lightDots.replaceChildren(); });
 
