@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fairuz NFC Vinyl Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0e0a14;
+      color: #f4f7f5;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-blur {
+      position: fixed;
+      inset: -30px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(36px) brightness(0.4) saturate(1.3);
+      z-index: 0;
+      transition: background-image 0.7s ease;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(22, 18, 30, 0.62);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 32px;
+      padding: 36px 24px 32px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .turntable {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .progress-ring circle {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    .ring-bg { stroke: rgba(255, 255, 255, 0.08); }
+    .ring-fill {
+      stroke: #e2b872;
+      stroke-dasharray: 722;
+      stroke-dashoffset: 722;
+      transition: stroke-dashoffset 0.4s linear;
+    }
+
+    .vinyl-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 50%;
+    }
+
+    .vinyl {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 45deg, transparent 0%, rgba(255,255,255,0.07) 12%, transparent 25%, transparent 50%, rgba(255,255,255,0.07) 62%, transparent 75%),
+        repeating-radial-gradient(circle, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 2px, transparent 5px),
+        radial-gradient(circle, #111 42%, #222 44%, #111 46%, #181818 65%, #0a0a0a 100%);
+      border: 4px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 6.5s linear infinite;
+      animation-play-state: paused;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.75);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+    }
+
+    .vinyl-btn:active .vinyl { transform: scale(0.96); }
+    .vinyl.playing { animation-play-state: running; }
+
+    .vinyl-art {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      border: 3px solid #111;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .track-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #e2b872;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    h1 { font-size: 1.45rem; margin-bottom: 6px; letter-spacing: 0.2px; font-weight: 700; }
+    p.subtitle { font-size: 0.95rem; opacity: 0.8; margin-bottom: 22px; }
+
+    .status-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .status-pill:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .hidden-audio {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur" id="bgBlur"></div>
+
+  <div class="card">
+    <div class="track-badge" id="trackBadge">FAIRUZ EDITION • TRACK 01</div>
+
+    <div class="turntable">
+      <svg class="progress-ring" width="244" height="244">
+        <circle class="ring-bg" cx="122" cy="122" r="115" />
+        <circle class="ring-fill" id="ringFill" cx="122" cy="122" r="115" />
+      </svg>
+
+      <button class="vinyl-btn" id="vinylBtn" aria-label="Play or Pause">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-art" id="vinylArt"></div>
+        </div>
+      </button>
+    </div>
+
+    <h1 id="title">Song Title</h1>
+    <p class="subtitle" id="subtitle">Fairuz</p>
+    <div class="status-pill" id="statusText">▶ Tap Vinyl to Play</div>
+  </div>
+
+  <div class="hidden-audio">
+    <div id="ytplayer"></div>
+  </div>
+
+  <script>
+    const cards = {
+      card1: { num: "01", title: "Nassam Alayna El Hawa", subtitle: "Fairuz • نسم علينا الهوى", image: "1.jpg", videoId: "fUbnEfOd9L8" },
+      card2: { num: "02", title: "Kifak Inta", subtitle: "Fairuz • كيفك إنت", image: "2.jpg", videoId: "i-AZ29pXd9Y" },
+      card3: { num: "03", title: "Saalouny El Naas", subtitle: "Fairuz • سألوني الناس", image: "3.jpg", videoId: "11hywlTbOkw" },
+      card4: { num: "04", title: "Konna Netlaka", subtitle: "Fairuz • كنا نتلاقى", image: "4.jpg", videoId: "gHYhVQhYEVI" },
+      card5: { num: "05", title: "Ya Ana Ya Ana", subtitle: "Fairuz • يا أنا يا أنا", image: "5.jpg", videoId: "BTICpPmf1yA" },
+      card6: { num: "06", title: "Al Bint Al Shalabiya", subtitle: "Fairuz • البنت الشلبية", image: "6.jpg", videoId: "7f-SmC7V6jQ" }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = cards[params.get("card")] ? params.get("card") : "card1";
+    const data = cards[key];
+
+    const vinyl = document.getElementById("vinyl");
+    const statusText = document.getElementById("statusText");
+    const ringFill = document.getElementById("ringFill");
+    const circumference = 2 * Math.PI * 115;
+
+    let player;
+    let isPlaying = false;
+    let progressTimer;
+
+    document.getElementById("trackBadge").textContent = `FAIRUZ EDITION • TRACK ${data.num}`;
+    document.getElementById("title").textContent = data.title;
+    document.getElementById("subtitle").textContent = data.subtitle;
+    document.getElementById("vinylArt").style.backgroundImage = `url('${data.image}')`;
+    document.getElementById("bgBlur").style.backgroundImage = `url('${data.image}')`;
+
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: data.title,
+        artist: "Fairuz",
+        album: "NFC Vinyl Collection",
+        artwork: [{ src: data.image, sizes: "512x512", type: "image/jpeg" }]
+      });
+    }
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("ytplayer", {
+        height: "200",
+        width: "200",
+        videoId: data.videoId,
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          loop: 1,
+          playlist: data.videoId
+        },
+        events: {
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              vinyl.classList.add("playing");
+              statusText.textContent = "⏸ Playing • Tap Vinyl to Pause";
+              startProgress();
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              isPlaying = false;
+              vinyl.classList.remove("playing");
+              statusText.textContent = "▶ Tap Vinyl to Play";
+              clearInterval(progressTimer);
+            } else if (event.data === YT.PlayerState.BUFFERING) {
+              statusText.textContent = "⏳ Loading...";
+            }
+          }
+        }
+      });
+    };
+
+    function startProgress() {
+      clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        if (!player || !player.getDuration) return;
+        const duration = player.getDuration();
+        const current = player.getCurrentTime();
+        if (duration > 0) {
+          const offset = circumference - (current / duration) * circumference;
+          ringFill.style.strokeDashoffset = offset;
+        }
+      }, 500);
+    }
+
+    function togglePlay() {
+      if (!player || typeof player.playVideo !== "function") return;
+      if (navigator.vibrate) navigator.vibrate(15);
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+
+    document.getElementById("vinylBtn").addEventListener("click", togglePlay);
+    statusText.addEventListener("click", togglePlay);
+  </script>
+</body>
+</html>
