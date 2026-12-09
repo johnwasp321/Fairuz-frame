@@ -13,19 +13,9 @@
     .light-dots { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
     .light-dot { position: absolute; left: var(--x); top: var(--y); width: var(--dot-size); height: var(--dot-size); border-radius: 50%; background: #fffac7; opacity: 0; box-shadow: 0 0 7px 3px rgba(255,248,216,.82), 0 0 18px 8px rgba(255,248,216,.3), 0 0 32px 12px rgba(255,248,216,.12); animation: drift-fade var(--duration) linear var(--delay) infinite; }
     @keyframes drift-fade { 0% { opacity: 0; transform: translate3d(0,12px,0) scale(.5); } 16%,58% { opacity: var(--peak-opacity); } 100% { opacity: 0; transform: translate3d(var(--drift-x),-78px,0) scale(1); } }
-    .record-menu { position: fixed; inset: 0 auto 0 0; width: min(320px, 42vw); z-index: 5; text-align: left; pointer-events: none; }
-    .menu-toggle { position: absolute; top: 12px; left: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; color: #fff; cursor: pointer; pointer-events: auto; }
-    .menu-toggle::before { content: ""; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid currentColor; transform: rotate(180deg); transition: transform .2s; }
-    .menu-toggle[aria-expanded="false"]::before { transform: none; }
-    .menu-toggle:focus-visible, .record-choice:focus-visible, .vinyl-btn:focus-visible, .transport-btn:focus-visible, .progress-slider:focus-visible { outline: 2px solid #e8d9ad; outline-offset: 3px; }
-    .record-dropdown { position: absolute; top: 54px; left: 16px; width: min(282px, calc(100vw - 32px)); max-height: calc(100vh - 70px); overflow-y: auto; padding: 0 0 8px; pointer-events: auto; }
-    .record-menu:not(.open) .record-dropdown { display: none; }
-    .record-choice { width: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px; padding: 7px 10px; border: 0; border-radius: 11px; color: #f4f7f5; background: transparent; text-align: left; font-size: .9rem; cursor: pointer; }
-    .record-choice:hover, .record-choice[aria-current="true"] { background: rgba(5,12,10,.78); }
-    .mini-vinyl { width: 62px; height: 62px; flex: 0 0 62px; display: grid; place-items: center; border: 2px solid #292929; border-radius: 50%; background: repeating-radial-gradient(circle, #282828 0 2px, #151515 2.5px 4px); }
-    .mini-art { width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; border: 2px solid #c9bd91; }
     .card { position: relative; z-index: 3; background: rgba(18,24,22,.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.17); border-radius: 24px; box-shadow: 0 24px 48px rgba(0,0,0,.48); width: min(360px, 100%); padding: 28px 24px 26px; }
     .vinyl-btn { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; display: block; margin: 0 auto 20px; border-radius: 50%; }
+    .vinyl-btn:focus-visible, .transport-btn:focus-visible, .progress-slider:focus-visible { outline: 2px solid #e8d9ad; outline-offset: 3px; }
     .vinyl { width: 214px; height: 214px; max-width: 62vw; max-height: 62vw; display: grid; place-items: center; position: relative; border-radius: 50%; background: radial-gradient(circle at 27% 20%, rgba(255,255,255,.2), transparent 18%), repeating-radial-gradient(circle, #282828 0 2px, #111 2.5px 4px); box-shadow: 0 12px 30px rgba(0,0,0,.5); animation: spin 7s linear infinite paused; }
     .vinyl::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: linear-gradient(125deg, rgba(255,255,255,.22), transparent 20% 58%, rgba(255,255,255,.07) 67%, transparent 80%); pointer-events: none; }
     .vinyl.playing { animation-play-state: running; }
@@ -48,17 +38,13 @@
     .progress-slider::-moz-range-progress { height: 2px; background: #d5c59a; }
     .progress-slider::-webkit-slider-thumb { width: 10px; height: 10px; margin-top: -4px; appearance: none; -webkit-appearance: none; border: 1px solid #f4f7f5; border-radius: 50%; background: #bcae83; }
     .progress-slider::-moz-range-thumb { width: 10px; height: 10px; border: 1px solid #f4f7f5; border-radius: 50%; background: #bcae83; }
-    @media (max-width: 600px) { body { padding: 16px; } .record-menu { width: 100%; } .record-dropdown { left: 12px; top: 52px; width: min(270px, calc(100vw - 24px)); max-height: 42vh; } .card { padding: 24px 18px 22px; } }
+    @media (max-width: 600px) { body { padding: 16px; } .card { padding: 24px 18px 22px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } .light-dots { display: none; } .vinyl { animation-duration: .01ms; } }
   </style>
 </head>
 <body>
   <div class="bg-blur" id="bgBlur" aria-hidden="true"></div><div class="bg-shade" aria-hidden="true"></div>
   <div class="light-dots" id="lightDots" aria-hidden="true"></div>
-  <nav class="record-menu open" id="recordMenu" aria-label="Choose a Fairuz song">
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Close song menu" aria-expanded="true" aria-controls="recordDropdown"></button>
-    <div class="record-dropdown" id="recordDropdown" aria-label="Songs"></div>
-  </nav>
   <main class="card">
     <button class="vinyl-btn" id="vinylBtn" type="button" aria-label="Play song" aria-pressed="false"><span class="vinyl" id="vinyl" aria-hidden="true"><span class="vinyl-art" id="vinylArt"></span><span class="vinyl-hole"></span></span></button>
     <h1 id="title">Song title</h1><p class="subtitle" id="subtitle">Fairuz</p>
@@ -83,21 +69,6 @@
     const requestedCard = params.get("card") || "card1";
     const key = Object.hasOwn(songs, requestedCard) ? requestedCard : "card1";
     const song = songs[key];
-    const menu = document.getElementById("recordMenu"), menuToggle = document.getElementById("menuToggle"), dropdown = document.getElementById("recordDropdown");
-    for (const [cardKey, item] of Object.entries(songs)) {
-      const choice = document.createElement("button"); choice.type = "button"; choice.className = "record-choice";
-      choice.setAttribute("aria-label", item.title); choice.setAttribute("aria-current", String(cardKey === key));
-      const disc = document.createElement("span"); disc.className = "mini-vinyl";
-      const art = document.createElement("span"); art.className = "mini-art"; art.style.backgroundImage = `url('${item.image}')`;
-      const label = document.createElement("span"); label.textContent = item.title;
-      disc.append(art); choice.append(disc, label);
-      choice.addEventListener("click", () => { if (cardKey !== key) { const url = new URL(location.href); url.searchParams.set("card", cardKey); location.assign(url.href); } else { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); } });
-      dropdown.append(choice);
-    }
-    menuToggle.addEventListener("click", () => { const open = menu.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", String(open)); menuToggle.setAttribute("aria-label", open ? "Close song menu" : "Open song menu"); });
-    document.addEventListener("click", event => { if (!menu.contains(event.target) && menu.classList.contains("open")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); } });
-    document.addEventListener("keydown", event => { if (event.key === "Escape") { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Open song menu"); } });
-
     const audio = document.getElementById("audioPlayer"), status = document.getElementById("statusText"), vinyl = document.getElementById("vinyl"), vinylBtn = document.getElementById("vinylBtn"), slider = document.getElementById("progressSlider"), loopBtn = document.getElementById("loopBtn");
     document.title = `${song.title} | Fairuz Vinyl Player`;
     document.getElementById("title").textContent = song.title;
